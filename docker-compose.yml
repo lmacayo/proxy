@@ -15,6 +15,8 @@ services:
     volumes:
       - ./data:/data
       - ./letsencrypt:/etc/letsencrypt
+    networks:
+      - proxynetwork
     # Uncomment this if you want to change the location of
     # the SQLite DB file within the container
     # DB_SQLITE_FILE: "/data/database.sqlite"
@@ -22,6 +24,6 @@ services:
     # Uncomment this if IPv6 is not enabled on your host
     # DISABLE_IPV6: 'true'
 networks:
-  network:
+  proxynetwork:
     external: true
     name: "${NETWORK_NAME:-default}"
